@@ -1,0 +1,30 @@
+import random
+from tkinter import *
+from functools import partial
+from tkinter import messagebox
+from copy import deepcopy
+
+sign = 0
+global board
+board = [[' ' for x in range(3)] for y in range(3)]
+print(board)
+root = Tk()
+
+def winner(b,l):
+    return(
+        #Horixontal wins
+        (board[0][0]==l and board[0][1]==l and board[0][2]==l)or
+        (board[1][0]==l and board[1][1]==l and board[1][2]==l)or
+        (board[2][0]==l and board[2][1]==l and board[2][2]==l)or
+        #Vertical wins
+        (board[0][0]==l and board[1][0]==l and board[2][0]==l)or
+        (board[0][1]==l and board[0][0]==l and board[2][0]==l)or
+        (board[0][0]==l and board[1][0]==l and board[2][0]==l)or
+        #cross wins
+        (board[0][0]==l and board[1][0]==l and board[2][0]==l)or
+        (board[0][0]==l and board[1][0]==l and board[2][0]==l)
+    )
+
+
+
+root.mainloop()
